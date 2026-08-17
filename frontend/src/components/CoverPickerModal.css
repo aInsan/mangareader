@@ -1,0 +1,73 @@
+.cover-picker {
+  max-width: 560px;
+}
+
+.cover-picker-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cover-picker-controls select {
+  flex: 1;
+}
+
+.upload-cover-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cover-picker-loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.cover-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.cover-page-thumb {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  transition: border-color 0.15s;
+}
+.cover-page-thumb:hover {
+  border-color: var(--text-faint);
+}
+.cover-page-thumb.selected {
+  border-color: var(--accent);
+}
+.cover-page-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.selected-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+}

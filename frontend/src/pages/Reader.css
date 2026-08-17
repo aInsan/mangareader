@@ -1,0 +1,220 @@
+.reader-page {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.reader-loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  background: #000;
+}
+
+.reader-image-stage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.reader-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reader-image img {
+  max-height: 100vh;
+  max-width: 100vw;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.reader-image.slide-in {
+  animation: slide-in 0.18s ease-out forwards;
+}
+.reader-image.slide-out {
+  animation: slide-out 0.18s ease-out forwards;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(var(--slide-from)); }
+  to   { transform: translateX(0); }
+}
+@keyframes slide-out {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--slide-to)); }
+}
+
+.reader-spinner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.reader-chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 5;
+}
+.reader-chrome.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reader-chrome-top {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+  transform: translateY(0);
+}
+.reader-chrome-top.hidden {
+  transform: translateY(-8px);
+}
+
+.reader-chrome-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  transform: translateY(0);
+}
+.reader-chrome-bottom.hidden {
+  transform: translateY(8px);
+}
+
+.reader-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  color: #fff;
+  padding: 8px 10px;
+  flex-shrink: 0;
+}
+.reader-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.reader-direction-label {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.reader-title-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+.reader-series-title {
+  font-family: var(--font-title);
+  font-size: 14.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.reader-chapter-title {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.reader-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: #fff;
+}
+.reader-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+.reader-nav-btn:disabled {
+  opacity: 0.25;
+}
+
+.reader-progress-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.reader-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+.reader-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+.reader-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+.reader-page-count {
+  color: #fff;
+  font-size: 12px;
+  flex-shrink: 0;
+  min-width: 56px;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .reader-series-title { font-size: 13px; }
+  .reader-chrome { padding: 10px 14px; gap: 10px; }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Manga Reader
+Comment=Local manga library and reader
+Exec=/home/insan/Projects/mangareader/launch.sh
+Icon=accessories-dictionary
+Terminal=false
+Categories=Graphics;Viewer;
